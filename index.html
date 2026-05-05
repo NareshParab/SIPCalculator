@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Left Side: Inputs -->
+            <div class="section input-section">
+                <h1>SIP Calculator</h1>
+                <p class="subtitle">Plan your investment journey</p>
+
+                <div class="input-group">
+                    <label for="monthly-investment">Monthly Investment</label>
+                    <div class="input-wrapper">
+                        <span class="currency">₹</span>
+                        <input 
+                            type="number" 
+                            id="monthly-investment" 
+                            placeholder="Enter amount" 
+                            value="10000" 
+                            min="0"
+                        >
+                    </div>
+                    <div class="slider-container">
+                        <input 
+                            type="range" 
+                            id="monthly-investment-slider" 
+                            min="1000" 
+                            max="100000" 
+                            step="1000" 
+                            value="10000"
+                            class="slider"
+                        >
+                        <div class="slider-labels">
+                            <span>₹1K</span>
+                            <span>₹100K</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="annual-rate">Annual Interest Rate</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="annual-rate" 
+                            placeholder="Enter rate" 
+                            value="12" 
+                            min="0" 
+                            max="100" 
+                            step="0.1"
+                        >
+                        <span class="unit">%</span>
+                    </div>
+                    <div class="slider-container">
+                        <input 
+                            type="range" 
+                            id="annual-rate-slider" 
+                            min="1" 
+                            max="30" 
+                            step="0.1" 
+                            value="12"
+                            class="slider"
+                        >
+                        <div class="slider-labels">
+                            <span>1%</span>
+                            <span>30%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="time-period">Time Period</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="time-period" 
+                            placeholder="Enter years" 
+                            value="10" 
+                            min="0" 
+                            max="50"
+                        >
+                        <span class="unit">Years</span>
+                    </div>
+                    <div class="slider-container">
+                        <input 
+                            type="range" 
+                            id="time-period-slider" 
+                            min="1" 
+                            max="50" 
+                            step="1" 
+                            value="10"
+                            class="slider"
+                        >
+                        <div class="slider-labels">
+                            <span>1 Yr</span>
+                            <span>50 Yr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Results -->
+            <div class="section result-section">
+                <h2>Investment Breakdown</h2>
+
+                <div class="result-item">
+                    <div class="result-label">Invested Amount</div>
+                    <div class="result-value invested">
+                        <span class="currency">₹</span>
+                        <span id="invested-amount">12,00,000</span>
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">Est. Returns</div>
+                    <div class="result-value returns">
+                        <span class="currency">₹</span>
+                        <span id="returns-amount">4,59,219</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="result-item total">
+                    <div class="result-label">Total Value</div>
+                    <div class="result-value total-value">
+                        <span class="currency">₹</span>
+                        <span id="total-value">16,59,219</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="pie-chart">
+                        <svg viewBox="0 0 100 100">
+                            <circle id="pie-bg" cx="50" cy="50" r="45" fill="none" stroke="#e8eef5" stroke-width="30"></circle>
+                            <circle id="pie-invested" cx="50" cy="50" r="45" fill="none" stroke="#7c3aed" stroke-width="30" stroke-dasharray="100 100" stroke-linecap="round" transform="rotate(-90 50 50)"></circle>
+                        </svg>
+                        <div class="pie-label">
+                            <span id="invested-percent">72%</span>
+                            <span>Invested</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color invested"></div>
+                        <span>Invested</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color returns"></div>
+                        <span>Returns</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
